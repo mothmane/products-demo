@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductsController {
 
     private final ProductService productService;
+    private final ProductMapper productMapper;
 
     @PostMapping
-    public void add(@RequestBody Product product){
-        this.productService.add(product);
+    public void add(@RequestBody ProductDTO productDTO){
+
+        this.productService.add(this.productMapper.toDomain(productDTO));
     }
 }
