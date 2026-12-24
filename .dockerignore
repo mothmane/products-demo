@@ -1,0 +1,3 @@
+# Send only the fat jar to Docker, nothing else
+*
+!target/*.jar
