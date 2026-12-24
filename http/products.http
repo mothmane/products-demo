@@ -1,5 +1,6 @@
 ### Send request with dynamic variables in request's body
-POST localhost:8080/products
+POST {{url}}/products
+
 Content-Type: application/json
 
 {
