@@ -2,7 +2,7 @@ name: CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, cd/cloud-run]   # TEMP: test run, remove before merge
 
 # If you push twice quickly, deploys run one after the other (never at the same time)
 concurrency: deploy
