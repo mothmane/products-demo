@@ -1,0 +1,10 @@
+### Send request with dynamic variables in request's body
+POST localhost:8080/products
+Content-Type: application/json
+
+{
+  "id": "eecb3b39-da53-460b-b6fd-467f06d8a388",
+  "price": 1590.99,
+  "label": "ecran LCD Samsung",
+  "quantity": 19
+}
