@@ -5,11 +5,22 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full Git history: SonarQube needs it to know which code is new
       - uses: actions/setup-java@v5
         with:
           distribution: zulu
           java-version: 27
           cache: maven
+
+      # Compile, run the tests and measure coverage (JaCoCo)
       - run: ./mvnw -B verify
+
+      # Send the code + coverage to SonarQube Cloud (quality gate, bugs, security issues)
+      # Skipped when the secret is missing (e.g. a pull request from a fork)
+      - if: env.SONAR_TOKEN != ''
+        run: ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
