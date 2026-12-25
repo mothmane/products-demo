@@ -23,5 +23,6 @@ jobs:
       # Send the code + coverage to SonarQube Cloud (quality gate, bugs, security issues)
       # Only on main and pull requests (the free plan doesn't analyze other branches)
       # Skipped when the secret is missing (e.g. a pull request from a fork)
+      # qualitygate.wait: wait for SonarQube's verdict and FAIL the build if the quality gate is red
       - if: env.SONAR_TOKEN != '' && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request')
-        run: ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+        run: ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.qualitygate.wait=true
