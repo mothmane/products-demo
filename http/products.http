@@ -1,6 +1,5 @@
 ### Send request with dynamic variables in request's body
 POST {{url}}/products
-
 Content-Type: application/json
 
 {
@@ -9,3 +8,15 @@ Content-Type: application/json
   "label": "ecran LCD Samsung",
   "quantity": 19
 }
+
+### Send request with dynamic variables in request's body
+GET {{url}}/products
+Content-Type: application/json
+
+
+### Delete product
+DELETE {{url}}/products/eecb3b39-da53-460b-b6fd-467f06d8a388
+Content-Type: application/json
+
+
+
