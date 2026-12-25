@@ -2,10 +2,9 @@ package com.othmane.products;
 
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/products")
@@ -19,5 +18,11 @@ public class ProductsController {
     public void add(@RequestBody ProductDTO productDTO){
 
         this.productService.add(this.productMapper.toDomain(productDTO));
+    }
+
+    @GetMapping
+    public List<ProductDTO> findAll(){
+
+        return this.productMapper.toDomain(this.productService.findAll());
     }
 }
